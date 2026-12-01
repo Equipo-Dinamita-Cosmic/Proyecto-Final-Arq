@@ -44,4 +44,4 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 #box h3{margin:0 0 4px;color:var(--acc)}
 pre{background:#030c08;border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;color:#a7f3d0;font-size:13px}
 button{background:var(--trace);color:#022;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer;float:right}
-footer{text-align:center;color:var(--mut);padding:30px 20px 50px;font-size:13px}
+footer{text-align:center;color:var(--mut);padding:30px 20px 50px;font-size:13px}summary{cursor:pointer;color:var(--acc)}details pre{margin:10px 0 0}
