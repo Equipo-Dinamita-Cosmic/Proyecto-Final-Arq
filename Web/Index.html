@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reporte web · CPU monociclo</title>
+<link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
 <h1>Proyecto Final - CPU monociclo tipo MIPS</h1>
 <p class="mut">Diseño, módulos, controles y organización de memorias.</p>
 </header>
-<nav><a href="#integrantes">Integrantes</a><a href="#objetivo">Objetivo</a><a href="#diagrama">Diagrama</a><a href="#modulos">Módulos y controles</a><a href="#memorias">Memorias</a><a href="#conclusiones">Conclusiones</a><a href="#referencias">Referencias</a></nav>
+<nav><a href="#integrantes">Integrantes</a><a href="#objetivo">Objetivo</a><a href="#diagrama">Diagrama</a><a href="#modulos">Módulos y controles</a><a href="#memorias">Memorias</a><a href="#codigo">Código</a><a href="#conclusiones">Conclusiones</a><a href="#referencias">Referencias</a></nav>
 
 <section id="integrantes"><h2>Integrantes</h2>
 <div class="grid">
@@ -137,25 +138,35 @@
 
 <section id="memorias"><h2>Organización de memorias</h2>
 <div class="grid">
-<div class="card"><b>Memoria de instrucciones</b><p class="mut">[Placeholder] Tamaño, ancho de palabra, direccionamiento y modo de carga del programa.</p></div>
-<div class="card"><b>Memoria de datos</b><p class="mut">[Placeholder] Tamaño, direccionamiento, lectura y escritura (MemRead / MemWrite).</p></div>
-<div class="card"><b>Banco de registros</b><p class="mut">[Placeholder] Número de registros, ancho y puertos de lectura/escritura.</p></div>
-</div></section>
+<div class="card"><b>Memoria de instrucciones</b><p class="mut">ROM de 64 palabras de 32 bits (<code>MemInstr</code>). El PC es una dirección de byte y se indexa con los bits [7:2] (PC/4). La lectura es combinacional. Se precarga en un bloque <code>initial</code> con el programa de prueba de 14 instrucciones; el resto queda en 0 (NOP).</p></div>
+<div class="card"><b>Memoria de datos</b><p class="mut">RAM de 64 palabras de 32 bits (<code>MemDatos</code>), indexada por Dir[7:2]. Las direcciones válidas son múltiplos de 4 menores que 0x100. Lee con <code>MemRead</code> (si no, devuelve 0) y escribe con <code>MemWrite</code> en el flanco de subida. Inicia en 0, salvo la dirección 0x20 que vale 0x2A.</p></div>
+<div class="card"><b>Banco de registros</b><p class="mut">32 registros de 32 bits (<code>Registros</code>) con dos puertos de lectura (RA1, RA2) sin reloj y uno de escritura (WA, WD) en el flanco de subida con <code>RegWrite</code>. <code>$zero</code> siempre vale 0 y nunca se escribe.</p></div>
+</div>
+<div class="wrap" style="margin-top:14px"><table><thead><tr><th>Memoria</th><th>Palabras × ancho</th><th>Índice</th><th>Lectura</th><th>Escritura</th></tr></thead><tbody>
+<tr><td>Instrucciones</td><td>64 × 32 bits</td><td>PC[7:2]</td><td>Combinacional</td><td>Solo precarga</td></tr>
+<tr><td>Datos</td><td>64 × 32 bits</td><td>ALUOut[7:2]</td><td>Combinacional (MemRead)</td><td>Flanco ↑ (MemWrite)</td></tr>
+<tr><td>Registros</td><td>32 × 32 bits</td><td>RA1, RA2 / WA</td><td>Combinacional, 2 puertos</td><td>Flanco ↑ (RegWrite)</td></tr>
+</tbody></table></div></section>
+
+<section id="codigo"><h2>Código Verilog</h2>
+<p class="mut">Código completo de cada módulo (también se ve al hacer clic en el diagrama).</p>
+<div class="grid" id="files" style="grid-template-columns:1fr"></div></section>
 
 <section id="conclusiones"><h2>Conclusiones individuales</h2>
 <div class="grid">
-<div class="card"><b>Miguel Gabriel Bibiano Mendoza</b><p class="mut">[Placeholder] Conclusión pendiente.</p></div>
-<div class="card"><b>Fernando Godinez Cisneros</b><p class="mut">[Placeholder] Conclusión pendiente.</p></div>
-<div class="card"><b>Ivan Torres Navarro</b><p class="mut">[Placeholder] Conclusión pendiente.</p></div>
+<div class="card"><b>Miguel Gabriel Bibiano Mendoza</b><p class="mut">Para mí este proyecto me ayudó a entender cómo funcionan las computadoras por dentro. Vi cómo las compuertas y los módulos se combinan para armar un procesador que puede hacer muchas cosas distintas, como sumar, comparar, guardar datos en la memoria o saltar a otra parte del programa. Me quedó claro que una misma estructura puede hacer todo eso porque unas señales de control deciden qué hace con cada instrucción.</p></div>
+<div class="card"><b>Fernando Godinez Cisneros</b><p class="mut">Durante este proyecto final he aprendido cómo es que funciona un procesador al nivel de estructura más bajo posible, cómo es que este interactúa entre sus módulos y estos se describen en lenguaje de verilog y cómo terminan por construirse en el programa de Modelsim.<br><br>El proyecto para mí fue una culminación de aprendizajes por los cuales he llegado a comprender el trabajo necesario que conlleva el más simple de los procesadores y cómo estos llegan a evolucionar a tal nivel que pueden ejecutar decenas de miles de instrucciones a la vez; para mí esto fue un descubrimiento fascinante a la vez que revelador.<br><br>Como conclusión personal a futuro que me llevo de esta materia es de tener en consideración el gigantesco trabajo que conlleva un simple CPU, y valorar más el esfuerzo de ingenieros y técnicos que han logrado la realización de los dispositivos que uso día a día sin conciencia de su enorme trasfondo.</p></div>
+<div class="card"><b>Ivan Torres Navarro</b><p class="mut">Durante este curso de Arquitectura de Computadoras he brindado atención a aspectos de hardware que antes daba por hecho o simplemente ignoraba en su totalidad.<br><br>He reflexionado acerca de la gran misión que debió haber conllevado a los primeros ingenieros que se vieron con la tarea de divisar un modelo estándar de computación acentuando su capacidad de adaptabilidad matemática ante diferentes escenarios de computo, en especial John von Neumann a quien previamente asociaba mayormente con conceptos de ciencia ficción.<br><br>Aunque no fuese algo que vimos explícitamente durante clase he reflexionado acerca del papel de la física cuántica en estos procesos de computo a estas escalas, el como la organización de los componentes de una computadora al más bajo de los niveles para mí parece emular una especie de circuito constante de partículas que solo llegan a tener la interpretación que se desea al frenárselas y divisar sus caminos haciendo de tal manera independientemente del comportamiento innato de esas partículas y sus 'intenciones' (por referirse a sus reacciones involuntarias a estímulos físicos) un nuevo desenlace de información computacional. El como la especie humana ha aprendido a moldear su ambiente y a arrear la energía de nuestro entorno para crear todo desde una calculadora hasta inteligencia artificial. Todo gracias a estos circuitos de baja escala que guían a los electrones como barcos en un canal de esclusas o un sistema industrial de producción masiva que moldea y genera para obtener un nuevo resultado final.</p></div>
 </div></section>
 
 <section id="referencias"><h2>Referencias</h2>
-<p class="card mut">Patterson, D. A., & Hennessy, J. L. (2020). Computer organization and design MIPS edition: The hardware/software interface (6.ª ed.). Morgan Kaufmann.<br>Hennessy, J. L., & Patterson, D. A. (2017). Computer architecture: A quantitative approach (6.ª ed.). Morgan Kaufmann.<br><br>[Placeholder] Agregar aquí las referencias bibliográficas y fuentes consultadas una vez terminemos.</p></section>
+<p class="card mut">Patterson, D. A., & Hennessy, J. L. (2020). Computer organization and design MIPS edition: The hardware/software interface (6.ª ed.). Morgan Kaufmann.<br>Hennessy, J. L., & Patterson, D. A. (2017). Computer architecture: A quantitative approach (6.ª ed.). Morgan Kaufmann.<br></p></section>
 
 <footer>Miguel Bibiano · Fernando Godinez · Ivan Torres</footer>
 
 <div id="ov"><div id="box" role="dialog" aria-modal="true"><button id="x">Cerrar ✕</button><h3 id="t"></h3><p class="mut" id="d"></p><pre id="k"></pre></div></div>
 
+<script src="codigo.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -18,7 +18,8 @@ mux4:["Mux4 (Branch)","Elige entre PC+4 y la dirección de salto condicional (Br
 mux5:["Mux5 (Jump)","Elige entre la dirección del Mux4 y la dirección de jump."]};
 const S=[["RegDst","Selecciona rt o rd como registro destino."],["ALU_Src","Selecciona registro o inmediato para la ALU."],["MemToReg","Selecciona el dato que se escribe al registro."],["en_BR","Habilita escritura en el banco de registros."],["MemRead","Habilita lectura de la memoria de datos."],["MemWrite","Habilita escritura en la memoria de datos."],["Branch","Activa el salto condicional junto con zf."],["Jump","Activa el salto incondicional."],["ALU Op","Indica a ALU Control el tipo de operación."]];
 const $=s=>document.querySelector(s);
-const code=(k,n)=>`// Módulo: ${n}\n// TODO: reemplazar con el código real\nmodule ${k}(\n  input  wire clk,\n  input  wire [31:0] in,\n  output wire [31:0] out\n);\n  // placeholder\n  assign out = in;\nendmodule`;
+const code=(k,n)=>`// Módulo: ${n}
+`+SNIP[k];
 $("#mods").innerHTML=Object.values(M).map(v=>`<div class="card"><b>${v[0]}</b><p class="mut">${v[1]}</p></div>`).join("");
 $("#sig").innerHTML=S.map(s=>`<tr><td><code>${s[0]}</code></td><td>${s[1]}</td></tr>`).join("");
 function openM(k){const v=M[k];$("#t").textContent=v[0];$("#d").textContent=v[1];$("#k").textContent=code(k,v[0]);$("#ov").classList.add("on");$("#x").focus()}
@@ -30,3 +31,5 @@ const closeM=()=>$("#ov").classList.remove("on");
 $("#x").onclick=closeM;
 $("#ov").onclick=e=>{if(e.target.id==="ov")closeM()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+$("#files").innerHTML=Object.keys(FILES).map(n=>`<details class="card"><summary class="mono">${n}</summary><pre></pre></details>`).join("");
+document.querySelectorAll("#files details").forEach((d,i)=>{d.querySelector("pre").textContent=FILES[Object.keys(FILES)[i]]});
