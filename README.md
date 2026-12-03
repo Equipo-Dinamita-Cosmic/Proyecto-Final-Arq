@@ -1,4 +1,4 @@
-# DOCUMENTACIÓN DEL PROYECTO
+# DOCUMENTACIÓN DEL PROYECTO FINAL
 
 **Datapath monociclo MIPS de 32 bits en Verilog**
 Arquitectura de Computadoras - Informática - 2026B
